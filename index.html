@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Be the Best You</title>
+<meta name="description" content="A calm morning app: motivation, speaking practice, verse of the day, investing news, TCM tips, cycle tracking and workouts.">
+<meta name="theme-color" content="#fdf6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1719" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Best You">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="date" id="today-date"></p>
+    <h1 id="greeting">Good morning</h1>
+  </div>
+  <button class="icon-btn" id="open-settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+  </button>
+</header>
+
+<nav class="chips" aria-label="Sections">
+  <a href="#motivation">Motivation</a><a href="#verse">Verse</a><a href="#speaking">Speaking</a><a href="#tcm">TCM</a><a href="#news">News</a><a href="#cycle">Cycle</a><a href="#workout">Solin</a>
+</nav>
+
+<main>
+  <section class="card hero" id="motivation">
+    <p class="label">Today's motivation</p>
+    <p class="quote" id="quote"></p>
+  </section>
+
+  <section class="card" id="verse">
+    <p class="label">Verse of the day · NIV</p>
+    <blockquote id="verse-text"></blockquote>
+    <p class="ref" id="verse-ref"></p>
+    <p class="reflect" id="verse-note"></p>
+  </section>
+
+  <section class="card" id="speaking">
+    <div class="row-between">
+      <p class="label">Speaking practice · 1 minute</p>
+      <button class="link-btn" id="new-topic">New topic</button>
+    </div>
+    <h2 id="topic"></h2>
+    <div class="framework">
+      <p class="fw-name"><span id="fw-name"></span> <span class="muted" id="fw-use"></span></p>
+      <ol id="fw-steps"></ol>
+    </div>
+    <div class="recorder">
+      <div class="ring" id="ring" style="--p:0">
+        <span id="timer">1:00</span>
+      </div>
+      <div class="rec-controls">
+        <button class="btn primary" id="rec-btn">Start recording</button>
+        <audio id="playback" controls hidden></audio>
+        <p class="small muted" id="rec-status">Think for a few seconds, then press start and speak for one minute.</p>
+      </div>
+    </div>
+    <p class="tip"><strong>Tip:</strong> <span id="speak-tip"></span></p>
+    <details class="review" id="review" hidden>
+      <summary>Quick self-review</summary>
+      <ul>
+        <li>Did I open with a clear first line?</li>
+        <li>Did I follow each step of today's framework?</li>
+        <li>Did I pause instead of saying “um”?</li>
+        <li>Did my ending land cleanly?</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="tcm">
+    <p class="label">Traditional Chinese medicine tip</p>
+    <p class="pill-row"><span class="pill" id="tcm-phase"></span><span class="pill soft" id="tcm-season"></span></p>
+    <p class="body" id="tcm-tip"></p>
+    <p class="small muted" id="tcm-season-tip"></p>
+    <p class="fine">General wellness ideas from TCM, not medical advice.</p>
+  </section>
+
+  <section class="card" id="news">
+    <div class="row-between">
+      <p class="label">Top investing news · Canada &amp; US</p>
+      <button class="link-btn" id="refresh-news">Refresh</button>
+    </div>
+    <ol class="news" id="news-list"><li class="muted">Loading the latest stories…</li></ol>
+    <p class="fine" id="news-updated"></p>
+  </section>
+
+  <section class="card" id="cycle">
+    <p class="label">Your cycle</p>
+    <div class="cycle-wrap">
+      <svg class="cycle-dial" id="cycle-dial" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div>
+        <p class="big" id="cycle-day">–</p>
+        <p class="body" id="cycle-phase">Log your last period start to begin.</p>
+        <p class="small muted" id="cycle-next"></p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="period-today">My period started today</button>
+      <button class="btn" id="period-other">Pick a date</button>
+    </div>
+    <input type="date" id="period-date" class="date-input" hidden>
+    <details class="history">
+      <summary>History</summary>
+      <ul id="period-history"></ul>
+    </details>
+    <p class="fine">Estimates only, based on a <span id="cycle-len-note">28</span>-day cycle ± 3 days. Not for birth control. Your data stays on this phone.</p>
+  </section>
+
+  <section class="card" id="workout">
+    <div class="row-between">
+      <p class="label">Solin workouts</p>
+      <a class="link-btn" id="solin-link" href="https://www.solin.stream" target="_blank" rel="noopener">Open Solin ↗</a>
+    </div>
+    <div class="stats">
+      <div><p class="big" id="streak">0</p><p class="small muted">day streak</p></div>
+      <div><p class="big" id="week-count">0</p><p class="small muted">this week</p></div>
+      <div><p class="big" id="month-count">0</p><p class="small muted">this month</p></div>
+    </div>
+    <div class="week" id="week-dots"></div>
+    <input class="text-input" id="workout-note" placeholder="Workout name (optional)" maxlength="60">
+    <button class="btn primary wide" id="workout-done">Mark today's workout done</button>
+    <p class="small muted" id="workout-msg"></p>
+  </section>
+
+  <p class="footer">Have a beautiful day. ✿</p>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="sheet">
+    <h2>Settings</h2>
+    <label>Your name<input id="set-name" class="text-input" maxlength="30" placeholder="Ava"></label>
+    <label>Usual cycle length (days)<input id="set-cycle" class="text-input" type="number" min="20" max="45" value="28"></label>
+    <label>Usual period length (days)<input id="set-period" class="text-input" type="number" min="2" max="10" value="5"></label>
+    <label>Your Solin program link<input id="set-solin" class="text-input" type="url" placeholder="https://www.solin.stream/…"></label>
+    <div class="row">
+      <button class="btn primary" value="save" id="save-settings">Save</button>
+      <button class="btn" value="cancel">Close</button>
+    </div>
+    <details class="history">
+      <summary>Backup and reset</summary>
+      <p class="small muted">Copy your data to keep a backup, or paste a backup to restore it.</p>
+      <textarea id="backup" class="text-input" rows="3"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="copy-backup">Copy backup</button>
+        <button type="button" class="btn" id="restore-backup">Restore</button>
+      </div>
+    </details>
+    <p class="fine" id="verse-notice"></p>
+  </form>
+</dialog>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

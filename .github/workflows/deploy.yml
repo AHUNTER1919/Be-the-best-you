@@ -1,0 +1,42 @@
+name: Update news and publish app
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 6:15 AM and 8:15 AM Halifax time in winter (one hour later in summer), plus midday and evening refreshes
+    - cron: "15 10 * * *"
+    - cron: "15 12 * * *"
+    - cron: "15 16 * * *"
+    - cron: "15 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Yahoo Finance news
+        run: python3 scripts/fetch_news.py news.json
+      - name: Build site folder
+        run: |
+          mkdir -p _site
+          cp -r index.html styles.css app.js content.js sw.js manifest.webmanifest news.json icons _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
