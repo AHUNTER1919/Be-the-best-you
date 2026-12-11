@@ -107,7 +107,14 @@
       <button class="btn primary" id="period-today">My period started today</button>
       <button class="btn" id="period-other">Pick a date</button>
     </div>
-    <input type="date" id="period-date" class="date-input" hidden>
+    <div class="date-panel" id="date-panel" hidden>
+      <label for="period-date" class="small muted">When did your period start?</label>
+      <input type="date" id="period-date" class="date-input">
+      <div class="row">
+        <button class="btn primary" id="save-date">Save date</button>
+        <button class="btn" id="cancel-date">Cancel</button>
+      </div>
+    </div>
     <details class="history">
       <summary>History</summary>
       <ul id="period-history"></ul>

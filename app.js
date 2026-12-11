@@ -187,14 +187,27 @@
       : `<li class="muted">No periods logged yet.</li>`;
   }
   function addPeriod(k) {
-    if (!state.periods.includes(k)) state.periods.push(k);
+    // A new start date replaces any other start logged within 10 days of it (likely the same period).
+    const n = dayNum(parseKey(k));
+    state.periods = state.periods.filter((p) => Math.abs(dayNum(parseKey(p)) - n) > 10);
+    state.periods.push(k);
     save(); renderCycle(); renderTCM();
   }
   $("period-today").addEventListener("click", () => addPeriod(todayKey));
+  // The date is only saved when Save is tapped: iPhone's date wheel fires "change" on every scroll.
   $("period-other").addEventListener("click", () => {
-    const i = $("period-date"); i.hidden = false; i.max = todayKey; i.focus(); i.showPicker?.();
+    const i = $("period-date");
+    i.max = todayKey;
+    if (!i.value) i.value = todayKey;
+    $("date-panel").hidden = !$("date-panel").hidden;
   });
-  $("period-date").addEventListener("change", (e) => { if (e.target.value) { addPeriod(e.target.value); e.target.hidden = true; e.target.value = ""; } });
+  $("save-date").addEventListener("click", () => {
+    const v = $("period-date").value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v > todayKey) return;
+    addPeriod(v);
+    $("date-panel").hidden = true;
+  });
+  $("cancel-date").addEventListener("click", () => { $("date-panel").hidden = true; });
   $("period-history").addEventListener("click", (e) => {
     const k = e.target.dataset?.del; if (!k) return;
     state.periods = state.periods.filter((p) => p !== k); save(); renderCycle(); renderTCM();
