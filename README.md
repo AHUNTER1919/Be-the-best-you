@@ -4,7 +4,7 @@ A calm morning app for your iPhone. It shows motivation, speaking practice, a ve
 
 ## Put it on your iPhone
 
-1. Open the app's link in **Safari** (it has to be Safari).
+1. Open **https://ahunter1919.github.io/Be-the-best-you/** in **Safari** (it has to be Safari).
 2. Tap the **Share** button (the square with an arrow pointing up).
 3. Scroll down and tap **Add to Home Screen**, then **Add**.
 4. Open it from the new pink flower icon. It opens full screen, like a normal app.
@@ -15,7 +15,7 @@ A calm morning app for your iPhone. It shows motivation, speaking practice, a ve
 1. Open the **Shortcuts** app and tap **Automation** at the bottom.
 2. Tap **+** (or **New Automation**), then **Time of Day**.
 3. Set **9:00 AM**, choose **Daily**, and select **Run Immediately**. Turn on **Notify When Run** if you'd like a banner. Tap **Next**.
-4. Tap **New Blank Automation**, then **Add Action**, search for **Open URLs**, and paste the app's link.
+4. Tap **New Blank Automation**, then **Add Action**, search for **Open URLs**, and paste https://ahunter1919.github.io/Be-the-best-you/.
 5. Tap **Done**. Every morning at 9 AM, Be the Best You opens on its own.
 
 ## How it works
