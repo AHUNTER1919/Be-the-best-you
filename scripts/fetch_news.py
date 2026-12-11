@@ -10,8 +10,7 @@ import xml.etree.ElementTree as ET
 
 FEEDS = [
     ("Canada", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPTSE,RY.TO,TD.TO,SHOP.TO,ENB.TO,BMO.TO&region=CA&lang=en-CA"),
-    ("Canada", "https://ca.finance.yahoo.com/news/rssindex"),
-    ("US", "https://finance.yahoo.com/news/rssindex"),
+    ("US", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,AMZN,SPY&region=US&lang=en-US"),
     ("US", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC&region=US&lang=en-US"),
 ]
 CANADA_WORDS = re.compile(r"\b(canada|canadian|tsx|toronto|bank of canada|loonie|ottawa|alberta|ontario|quebec|nova scotia)\b", re.I)
